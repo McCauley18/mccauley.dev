@@ -46,12 +46,12 @@
         }
 
         section {
-            padding: 100px 0;
+            padding: 72px 0;
         }
 
         .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
+            font-size: 2rem;
+            margin-bottom: 2rem;
             position: relative;
             display: inline-block;
         }
@@ -154,8 +154,8 @@
 
         /* Hero Section */
         .hero {
-            padding-top: 160px;
-            min-height: 100vh;
+            padding-top: 120px;
+            min-height: 82vh;
             display: flex;
             align-items: center;
             position: relative;
@@ -180,15 +180,15 @@
         .hero-subtitle {
             color: var(--secondary);
             font-family: var(--font-mono);
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
         }
 
         .hero-title {
-            font-size: 3.5rem;
+            font-size: 3rem;
             font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
+            line-height: 1.15;
+            margin-bottom: 1rem;
         }
 
         .hero-title span {
@@ -196,9 +196,9 @@
         }
 
         .hero-description {
-            font-size: 1.2rem;
+            font-size: 1rem;
             color: var(--gray-light);
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             max-width: 600px;
         }
 
@@ -211,40 +211,81 @@
         /* About Section */
         .about-content {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 2.5rem;
             align-items: center;
         }
 
         .about-img {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 20%;
+            border: 4px solid var(--secondary);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+            display: block;
+            margin: 0 auto;
         }
 
         .about-text h3 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
         }
 
         .about-text p {
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.92rem;
+            line-height: 1.55;
             color: var(--gray-light);
         }
 
         .skills-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 2rem;
+            gap: 0.6rem;
+            margin-top: 1rem;
         }
 
         .skill-item {
             background-color: var(--dark-light);
-            padding: 10px 20px;
+            padding: 7px 12px;
             border-radius: 50px;
             font-weight: 500;
+            font-size: 0.78rem;
             border-left: 3px solid var(--secondary);
+        }
+
+        .publications {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .publication-card {
+            background-color: var(--dark-light);
+            border-radius: 8px;
+            border-left: 3px solid var(--secondary);
+            padding: 0.85rem 1rem;
+        }
+
+        .publication-card h4 {
+            font-size: 0.92rem;
+            line-height: 1.35;
+            margin-bottom: 0.35rem;
+        }
+
+        .publication-card p {
+            font-size: 0.78rem;
+            margin: 0;
+            line-height: 1.45;
+            color: var(--gray-light);
+        }
+
+        .publication-card .award {
+            color: var(--secondary);
+            font-weight: 600;
         }
 
         /* Projects Section */
@@ -255,7 +296,7 @@
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
+            gap: 1.25rem;
         }
 
         .project-card {
@@ -273,22 +314,24 @@
 
         .project-img {
             width: 100%;
-            height: 200px;
+            height: 150px;
             object-fit: cover;
         }
 
         .project-content {
-            padding: 1.5rem;
+            padding: 1rem;
         }
 
         .project-title {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+            margin-bottom: 0.35rem;
         }
 
         .project-description {
             color: var(--gray-light);
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.88rem;
+            line-height: 1.45;
         }
 
         .project-tech {
@@ -406,6 +449,15 @@
                 display: none;
             }
 
+            .about-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .publications {
+                grid-template-columns: 1fr;
+            }
+
             .mobile-menu-btn {
                 display: block;
             }
@@ -515,8 +567,8 @@
 
             const skills = [
                 "Machine Learning", "Deep Learning", "Python", "TensorFlow", "PyTorch", 
-                "Data Analysis", "Natural Language Processing", "PostGreSQL", 
-                "Statistical Modeling", "Pandas", "Docker", "SQL", "Big Data", "Cloud Computing"
+                "Data Analysis", "Sound Event Detection", "PostGreSQL", 
+                "Statistical Modeling", "Pandas", "Docker", "SQL", "Big Data"
             ];
 
             const toggleMenu = () => {
@@ -550,11 +602,12 @@
                             <div className="hero-content">
                                 <h2 className="hero-subtitle">Hello, I'm</h2>
                                 <h1 className="hero-title">McCauley Ashu <span>Obenembot</span></h1>
-                                <h5 className="hero-title">Machine Learning Engineer</h5>
+                                <h2>Machine Learning Engineer</h2>
                                 <p className="hero-description">
-                                    I build intelligent systems that solve complex problems using cutting-edge 
-                                    Machine Learning, Deep Learning, and Data Science techniques. 
-                                    Passionate about transforming data into actionable insights and creating AI solutions with real-world impact.
+                                    I build intelligent systems that solve complex problems using self-supervised audio 
+                                    representation learning, Deep Learning, and Computer Vision techniques. Passionate 
+                                    about transforming noisy real-world data into deployable decision-support tools for 
+                                    conservation, Health AI, and smart-city impact.
                                 </p>
                                 <div className="hero-btns">
                                     <a href="#projects" className="btn">View My Work</a>
@@ -579,23 +632,39 @@
                                 <div className="about-text">
                                     <h3>Transforming Data into Intelligent Solutions</h3>
 
-                                    <p> I am an ML Engineer with a strong foundation in Computer Science and Informatics, holding a BSc and BSc 
-                                        (Honours with Distinction) from the University of Johannesburg. My honours research focused on optimizing 
-                                        Convolutional Neural Networks for brain tumor classification. 
-                                    </p> 
-                                    <p> In my current role, I maintain and enhance machine learning models and supporting infrastructure, 
-                                        while training and deploying new models for real-world applications. I develop, test, and integrate ML 
-                                        solutions into existing and new systems, supporting end-to-end application development and deployment. 
-                                    </p> 
-                                    <p> My experience covers the full machine learning pipeline, including data preprocessing, model development, 
-                                        evaluation, and deployment across domains such as medical imaging, computer vision and audio detection. I am committed to 
-                                        building reliable, scalable, and impactful AI-driven solutions. 
-                                        </p>
+                                    <p>
+                                        I am a Junior Lecturer in Computer Science, MSc researcher, and 
+                                        ML Engineer at the University of Johannesburg, holding a BSc in IT and a 
+                                        BSc Honours (with Distinction) in Computer Science. My current research 
+                                        centres on self-supervised audio representation learning and polyphonic 
+                                        bioacoustic monitoring for anti-poaching and applicable downstream tasks.
+                                        
+                                    </p>
+                                    <p>
+                                        I work across the complete machine learning pipeline from signal processing 
+                                        and PyTorch model development to evaluation and deployment across bioacoustics, 
+                                        Health AI, computer vision segmentation, animal re-identification, and smart-city 
+                                        systems.
+                                    </p>
                                     
                                     <div className="skills-list">
                                         {skills.map((skill, index) => (
                                             <div key={index} className="skill-item">{skill}</div>
                                         ))}
+                                    </div>
+
+                                    <h3 style={{fontSize: "1.05rem", marginTop: "1.15rem", marginBottom: "0"}}>Research Publications</h3>
+                                    <div className="publications">
+                                        <article className="publication-card">
+                                            <h4>Explainable Brain Tumor Classification using EfficientNetV2 with Multi-Head Attention and Grad-CAM Visual Explanations</h4>
+                                            <p>Durban, South Africa, 2026</p>
+                                            <p>McCauley Obenembot; Prof. Terence L van Zyl</p>
+                                        </article>
+                                        <article className="publication-card">
+                                            <h4>Adverse-Weather Semantic Segmentation Using Large-Window Transformers and Lightweight CNN-Mamba Networks</h4>
+                                            <p>Barcelona, Spain, 2026 - <span className="award">Best Paper Award</span></p>
+                                            <p>McCauley Obenembot; Prof. Hima Vadapalli; Prof. Dustin van der Haar</p>
+                                        </article>
                                     </div>
                                 </div>
                             </div>
@@ -657,30 +726,31 @@
                                             <i className="fas fa-envelope"></i>
                                         </div>
                                         <div>
-                                            <h4>Email</h4>
+                                            <h5>Email</h5>
                                             <p>mccauleyashu18@gmail.com</p>
                                         </div>
                                     </div>
 
  
-                                    
+                                    {/*
                                     <div className="contact-item">
                                         <div className="contact-icon">
                                             <i className="fas fa-phone"></i>
                                         </div>
                                         <div>
-                                            <h4>Phone</h4>
+                                            <h5>Phone</h5>
                                             <p>063 329 1781</p>
                                         </div>
-                                    </div> 
+                                    </div>  
+                                    */}
                                     
                                     <div className="contact-item">
                                         <div className="contact-icon">
                                             <i className="fas fa-map-marker-alt"></i>
                                         </div>
                                         <div>
-                                            <h4>Location</h4>
-                                            <p>Eastern Cape, ZA</p>
+                                            <h5>Location</h5>
+                                            <p>Johannesburg, South Africa</p>
                                         </div>
                                     </div>
 
